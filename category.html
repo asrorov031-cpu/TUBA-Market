@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUBA Market - Mahsulotlar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Poppins', sans-serif; 
+        }
+        body { 
+            background: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.65)), url("YOUR_BACKGROUND_IMAGE.png") center/cover no-repeat fixed; 
+        color: white; 
+        min-height: 100vh;
+        overflow-x: hidden; 
+    }
+        header { 
+            width: 95%; 
+            max-width: 1700px; 
+            margin: 20px auto 0; 
+            padding: 15px 30px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            gap: 20px; 
+            background: rgba(255,255,255,.03); 
+            backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255,215,0,.18); 
+            border-radius: 60px; 
+            box-shadow: 0 0 25px rgba(255,166,0,.10); 
+        }
+        .logo { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            text-decoration: none; 
+            color: #fff; 
+        }
+        .logo img { 
+            width: 55px; 
+            height: 55px; 
+            border-radius: 50%; 
+            filter: drop-shadow(0 0 10px #ffb300); 
+        }
+        .logo h1 { 
+            font-size: 30px; 
+            letter-spacing: 3px; 
+        }
+        header ul { 
+            display: flex; 
+            align-items: center; 
+            gap: 5px; 
+            list-style: none; 
+        }
+        header ul li a { 
+            padding: 10px 18px; 
+            border-radius: 40px; 
+            color: #fff; 
+            text-decoration: none; 
+            font-size: 14px; 
+            transition: .3s; 
+        }
+        header ul li.active a, header ul li a:hover { 
+            color: #ffb300; 
+            background: rgba(255,255,255,.05);
+            box-shadow: 0 0 15px rgba(255,179,0,.3); 
+        }
+        .nav-search { 
+            flex: 1; 
+            max-width: 400px; 
+            display: flex; 
+            align-items: center; 
+            background: rgba(255, 255, 255, 0.04); 
+            border: 1px solid rgba(138, 43, 226, 0.4); 
+            border-radius: 30px; 
+            padding: 8px 15px; 
+            gap: 10px; 
+        }
+        .nav-search input { 
+            width: 100%; 
+            background: none; 
+            border: none; 
+            outline: none;
+            color: white; 
+            font-size: 14px; 
+        }
+        .nav-search i { 
+            color: #ffb300; 
+            cursor: pointer; 
+        }
+        .icons { 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+        }
+        .icon {
+            width: 50px; 
+            height: 50px; 
+            border-radius: 50%; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            background: rgba(255,255,255,.03); 
+            border: 1px solid rgba(255,255,255,.10); 
+            color: #ffb300; 
+            text-decoration: none; 
+            position: relative; transition: 0.3s; 
+        }
+        .badge { 
+            position: absolute; 
+            top: -2px; 
+            right: -2px; 
+            width: 20px; 
+            height: 20px; 
+            border-radius: 50%; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            background: #8a2be2; 
+            color: #fff; 
+            font-size: 11px; 
+            box-shadow: 0 0 10px #8a2be2; 
+        }
+        .lang-btn { 
+            padding: 10px 15px; 
+            border-radius: 30px; 
+            background: rgba(255,255,255,.05); 
+            border: 1px solid rgba(255,255,255,.1); 
+            color: #ffb300; 
+            cursor: pointer; 
+            font-weight: 600; 
+            font-size: 14px; 
+        }
+        .main-container { 
+            width: 95%; 
+            max-width: 1700px; 
+            margin: 40px auto; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 30px; 
+        }
+        .page-header-info { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 1px solid rgba(255,215,0,0.15); 
+            padding-bottom: 15px; 
+        }
+        .section-title { 
+            font-size: 26px; 
+            color: #ffb300; 
+            text-shadow: 0 0 10px rgba(255,179,0,0.3); 
+        }
+        .results-count { 
+            font-size: 14px; 
+            color: #aaa; 
+        }
+        .products-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 25px; }
+        .product-box { 
+            background: rgba(255,255,255,.02); 
+            border: 1px solid rgba(255,215,0,.15); 
+            border-radius: 30px; 
+            padding: 20px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between; 
+            height: 430px; 
+            position: relative; 
+            transition: 0.3s; 
+        }
+        .product-info-wrap { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 12px; 
+        }
+        .media-container { 
+            width: 100%; 
+            height: 180px; 
+            border-radius: 20px; 
+            overflow: hidden; 
+            background: #000; 
+        }
+        .media-container img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+        }
+        .fav-btn { 
+            position: absolute; 
+            top: 30px; 
+            right: 30px; 
+            width: 40px; 
+            height: 40px; 
+            background: rgba(0,0,0,0.5); 
+            border: 1px solid rgba(255,255,255,0.2); 
+            border-radius: 50%; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            color: white; 
+            cursor: pointer; 
+            transition: 0.3s; 
+            z-index: 10; 
+        }
+        .fav-btn.active { 
+            color: #8a2be2; 
+            border-color: #8a2be2; 
+            background: rgba(138, 43, 226, 0.2); 
+            filter: drop-shadow(0 0 10px #8a2be2); 
+        }
+        .product-box h3 { 
+            font-size: 16px; 
+            font-weight: 600; 
+            display: -webkit-box; 
+            -webkit-line-clamp: 2; 
+            -webkit-box-orient: vertical; 
+            overflow: hidden; 
+            height: 48px; 
+        }
+        .price { 
+            font-size: 18px; 
+            color: #ffb300; 
+            font-weight: 700; 
+        }
+        .cart-action-container { 
+            width: 100%; 
+            height: 45px; 
+            display: flex; 
+            gap: 10px; 
+        }
+        .add-btn { 
+            width: 100%; 
+            height: 100%; 
+            border: none; 
+            border-radius: 18px;
+            background: linear-gradient(45deg,#6a00ff,#a100ff); 
+            color: white; 
+            font-weight: 600; 
+            cursor: pointer; 
+            transition: 0.3s; 
+        }
+        .add-btn:hover { 
+            box-shadow: 0 0 15px #8a2be2; 
+        }
+        .qty-modifier { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            background: rgba(255,255,255,0.06); 
+            border: 1px solid rgba(138, 43, 226, 0.5); 
+            border-radius: 18px; 
+            flex: 1; 
+            padding: 0 10px; 
+        }
+        .mod-btn { 
+            background: none; 
+            border: none; 
+            color: #ffb300; 
+            font-size: 16px; 
+            cursor: pointer; 
+            width: 30px; 
+            height: 100%; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+        }
+        .mod-btn:hover { 
+            color: white; 
+        }
+        .mod-num { 
+            font-weight: 600; 
+            font-size: 16px; 
+        }
+        .go-to-cart-btn { 
+            width: 45px; 
+            height: 45px; 
+            border-radius: 15px; 
+            background: #ffb300; 
+            border: none; 
+            color: black; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            cursor: pointer; 
+            text-decoration: none; 
+            transition: 0.3s; 
+        }
+        .no-products { 
+            text-align: center; 
+            padding: 50px 20px; 
+            font-size: 18px; 
+            color: #aaa;
+            width: 100%; 
+            grid-column: 1 / -1; 
+        }
+        @media(max-width: 900px) {
+            header { 
+                flex-wrap: wrap; 
+                border-radius: 30px; 
+                padding: 20px; 
+            }
+            header ul { 
+                order: 3; 
+                width: 100%; 
+                justify-content: center; 
+                margin-top: 10px; 
+                border-top: 1px solid rgba(255,255,255,0.05); 
+                padding-top: 10px; 
+            }
+            .nav-search { 
+                order: 2; 
+                max-width: 100%; 
+                flex: 1; 
+            }
+            .icons { 
+                order: 1; 
+            }
+        }
+        @media(max-width: 600px) {
+            .logo h1 { 
+                display: none; 
+            }
+            .nav-search { 
+                width: 100%; 
+                order: 3; 
+            }
+            header ul { 
+                order: 4; 
+            }
+            .products-grid { 
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); 
+                gap: 15px; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">
+            <img src="phototubaaa_2026-06-21_16-40-41.jpg" alt="TUBA">
+            <h1>TUBA</h1>
+        </a>
+        <ul>
+            <li><a href="index.html" class="lang-home">Bosh sahifa</a></li>
+            <li class="active"><a href="category.html" class="lang-cats">Kategoriyalar</a></li>
+            <li><a href="#" class="lang-actions">Aksiyalar</a></li>
+        </ul>
+        <div class="nav-search">
+            <input type="text" id="searchInput" placeholder="Qidirish..." class="lang-search-input">
+            <i class="fa-solid fa-magnifying-glass" onclick="executeSearch()"></i>
+        </div>
+        <div class="icons">
+            <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">UZ</button>
+            <a href="favorites.html" class="icon"><i class="fa-solid fa-heart"></i><span class="badge" id="favCount">0</span></a>
+            <a href="cart.html" class="icon"><i class="fa-solid fa-cart-shopping"></i><span class="badge" id="cartCount">0</span></a>
+            <a href="profile.html" class="icon"><i class="fa-solid fa-user"></i></a>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="page-header-info">
+            <h2 class="section-title" id="pageTitle">Mahsulotlar</h2>
+            <span class="results-count" id="resultsCount">0 ta mahsulot topildi</span>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <script>
+        const productsDatabase = [
+            // SOAT KATEGORIYASI
+            { id: 101, name: "Smart Watch Tuba Ultra X", price: 850000, type: "soat", img: "WATCH_1.jpg" },
+            { id: 102, name: "Apple Watch Series 9 Premium", price: 5400000, type: "soat", img: "WATCH_2.jpg" },
+            { id: 103, name: "Fitness Tracker Mi Band 8 Neon", price: 390000, type: "soat", img: "WATCH_3.jpg" },
+            { id: 104, name: "Samsung Galaxy Watch 6 Classic", price: 3800000, type: "soat", img: "WATCH_4.jpg" },
+            { id: 105, name: "Huawei Watch GT 4 Elegance", price: 2900000, type: "soat", img: "WATCH_5.jpg" },
+
+            // TELEFON KATEGORIYASI
+            { id: 201, name: "iPhone 15 Pro Max Golden", price: 16500000, type: "telefon", img: "PHONE_1.jpg" },
+            { id: 202, name: "Samsung Galaxy S24 Ultra Neo", price: 14200000, type: "telefon", img: "PHONE_2.jpg" },
+            { id: 203, name: "Xiaomi 14 Pro Night Black", price: 9800000, type: "telefon", img: "PHONE_3.jpg" },
+            { id: 204, name: "Realme GT 5 Neon Edition", price: 5600000, type: "telefon", img: "PHONE_4.jpg" },
+            { id: 205, name: "POCO X6 Pro Gaming 5G", price: 4100000, type: "telefon", img: "PHONE_5.jpg" },
+
+            // AUDIO KATEGORIYASI
+            { id: 301, name: "Wireless Headphones Tuba Bass+", price: 490000, type: "audio", img: "AUDIO_1.jpg" },
+            { id: 302, name: "AirPods Pro 2 ANC Generation", price: 2700000, type: "audio", img: "AUDIO_2.jpg" },
+            { id: 303, name: "JBL Charge 5 Eco Speaker", price: 1950000, type: "audio", img: "AUDIO_3.jpg" },
+            { id: 304, name: "Sony WH-1000XM5 Luxury Dark", price: 4600000, type: "audio", img: "AUDIO_4.jpg" },
+            { id: 305, name: "Marshall Major IV Bluetooth", price: 2100000, type: "audio", img: "AUDIO_5.jpg" },
+
+            // AKSESUAR KATEGORIYASI
+            { id: 401, name: "PowerBank Anker 20000mAh 22.5W", price: 420000, type: "aksesuar", img: "ACC_1.jpg" },
+            { id: 402, name: "Fast GaN Adapter Tuba 65W Trio", price: 280000, type: "aksesuar", img: "ACC_2.jpg" },
+            { id: 403, name: "MagSafe Wireless Charger 15W", price: 190000, type: "aksesuar", img: "ACC_3.jpg" },
+            { id: 404, name: "Baseus Car Phone Holder Neon", price: 95000, type: "aksesuar", img: "ACC_4.jpg" },
+            { id: 405, name: "RGB Gaming Mouse Pad XL", price: 150000, type: "aksesuar", img: "ACC_5.jpg" }
+        ];
+
+        const dictionary = {
+            uz: { 
+                home: "Bosh sahifa", cats: "Kategoriyalar", actions: "Aksiyalar", search: "Qidirish...", 
+                addBtn: "Savatga qo'shish", noProd: "Hech qanday mahsulot topilmadi.", itemsFound: "ta mahsulot topildi",
+                all_prods: "Barcha mahsulotlar",
+                cat_soat: "Smart soatlar", cat_telefon: "Smartfonlar", cat_audio: "Audio qurilmalar", cat_aksesuar: "Aksessuarlar"
+            },
+            ru: { 
+                home: "Главная", cats: "Категории", actions: "Aкции", search: "Поиск...", 
+                addBtn: "В корзину", noProd: "Товары не найдены.", itemsFound: "товаров найдено",
+                all_prods: "Все товары",
+                cat_soat: "Умные часы", cat_telefon: "Смартфоны", cat_audio: "Аудиоустройства", cat_aksesuar: "Аксессуары"
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateUI();
+            renderProducts();
+        });
+
+        function renderProducts() {
+            const params = new URLSearchParams(window.location.search);
+            const searchHeading = params.get('search');
+            const typeHeading = params.get('type');
+            let lang = localStorage.getItem('tuba_lang') || 'uz';
+            
+            let filteredProducts = productsDatabase;
+            let titleText = dictionary[lang].all_prods;
+
+            if (searchHeading) {
+                const query = searchHeading.toLowerCase();
+                filteredProducts = productsDatabase.filter(p => p.name.toLowerCase().includes(query) || p.type.toLowerCase().includes(query));
+                titleText = lang === 'uz' ? `Qidiruv: "${searchHeading}"` : `Поиск: "${searchHeading}"`;
+                document.getElementById('searchInput').value = searchHeading;
+            } else if (typeHeading && typeHeading !== 'barchasi') {
+                filteredProducts = productsDatabase.filter(p => p.type === typeHeading);
+                titleText = dictionary[lang][`cat_${typeHeading}`] || typeHeading.toUpperCase();
+            }
+
+            document.getElementById('pageTitle').innerText = titleText;
+            document.getElementById('resultsCount').innerText = `${filteredProducts.length} ${dictionary[lang].itemsFound}`;
+
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = "";
+
+            if (filteredProducts.length === 0) {
+                grid.innerHTML = `<div class="no-products">${dictionary[lang].noProd}</div>`;
+                return;
+            }
+
+            let cart = JSON.parse(localStorage.getItem('tuba_cart')) || [];
+
+            filteredProducts.forEach(product => {
+                const formattedPrice = new Intl.NumberFormat('uz-UZ').format(product.price);
+                const cartItem = cart.find(x => x.name === product.name);
+                
+                let actionHtml = "";
+                if (cartItem) {
+                    actionHtml = `
+                        <div class="qty-modifier">
+                            <button class="mod-btn" onclick="updateItemQty('${product.name}', -1)"><i class="fa-solid fa-minus"></i></button>
+                            <span class="mod-num">${cartItem.qty}</span>
+                            <button class="mod-btn" onclick="updateItemQty('${product.name}', 1)"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                        <a href="cart.html" class="go-to-cart-btn"><i class="fa-solid fa-cart-shopping"></i></a>
+                    `;
+                } else {
+                    actionHtml = `
+                        <button class="add-btn" onclick="firstAddToCart('${product.name}', ${product.price}, '${product.img}')">${dictionary[lang].addBtn}</button>
+                    `;
+                }
+
+                grid.innerHTML += `
+                    <div class="product-box">
+                        <div class="product-info-wrap">
+                            <button class="fav-btn" onclick="toggleFavorite(this, '${product.name}', ${product.price}, '${product.img}')">
+                                <i class="fa-solid fa-heart"></i>
+                            </button>
+                            <div class="media-container"><img src="${product.img}" alt="${product.name}"></div>
+                            <h3>${product.name}</h3>
+                            <div class="price">${formattedPrice} UZS</div>
+                        </div>
+                        <div class="cart-action-container">
+                            ${actionHtml}
+                        </div>
+                    </div>
+                `;
+            });
+
+            checkSavedFavorites();
+        }
+
+        function firstAddToCart(name, price, img) {
+            let cart = JSON.parse(localStorage.getItem('tuba_cart')) || [];
+            cart.push({name, price, img, qty: 1});
+            localStorage.setItem('tuba_cart', JSON.stringify(cart));
+            renderProducts();
+            updateCounters();
+        }
+
+        function updateItemQty(name, amount) {
+            let cart = JSON.parse(localStorage.getItem('tuba_cart')) || [];
+            let itemIndex = cart.findIndex(x => x.name === name);
+            if (itemIndex > -1) {
+                cart[itemIndex].qty += amount;
+                if (cart[itemIndex].qty <= 0) cart.splice(itemIndex, 1);
+                localStorage.setItem('tuba_cart', JSON.stringify(cart));
+                renderProducts();
+                updateCounters();
+            }
+        }
+
+        function toggleFavorite(btn, name, price, img) {
+            let favs = JSON.parse(localStorage.getItem('tuba_favs')) || [];
+            let index = favs.findIndex(x => x.name === name);
+            if(index > -1) {
+                favs.splice(index, 1);
+                btn.classList.remove('active');
+            } else {
+                favs.push({name, price, img});
+                btn.classList.add('active');
+            }
+            localStorage.setItem('tuba_favs', JSON.stringify(favs));
+            updateCounters();
+        }
+
+        function checkSavedFavorites() {
+            let favs = JSON.parse(localStorage.getItem('tuba_favs')) || [];
+            document.querySelectorAll('.product-box').forEach(box => {
+                let name = box.querySelector('h3').innerText;
+                const btn = box.querySelector('.fav-btn');
+                if(btn && favs.some(x => x.name === name)) btn.classList.add('active');
+            });
+        }
+
+        function executeSearch() {
+            const query = document.getElementById('searchInput').value.trim();
+            if(query) window.location.href = `category.html?search=${encodeURIComponent(query)}`;
+        }
+
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') executeSearch();
+        });
+
+        function updateCounters() {
+            let cart = JSON.parse(localStorage.getItem('tuba_cart')) || [];
+            let favs = JSON.parse(localStorage.getItem('tuba_favs')) || [];
+            document.getElementById('cartCount').innerText = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('favCount').innerText = favs.length;
+        }
+
+        function updateUI() {
+            let lang = localStorage.getItem('tuba_lang') || 'uz';
+            document.getElementById('langBtn').innerText = lang.toUpperCase();
+            document.querySelector('.lang-home').innerText = dictionary[lang].home;
+            document.querySelector('.lang-cats').innerText = dictionary[lang].cats;
+            document.querySelector('.lang-actions').innerText = dictionary[lang].actions;
+            document.querySelector('.lang-search-input').placeholder = dictionary[lang].search;
+            updateCounters();
+        }
+
+        function toggleLanguage() {
+            localStorage.setItem('tuba_lang', (localStorage.getItem('tuba_lang') || 'uz') === 'uz' ? 'ru' : 'uz');
+            updateUI();
+            renderProducts();
+        }
+    </script>
+</body>
+</html>

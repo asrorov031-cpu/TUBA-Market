@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUBA Market - Profil</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Poppins', sans-serif; 
+        }
+        body { 
+            background: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.65)), url("YOUR_BACKGROUND_IMAGE.png") center/cover no-repeat fixed; 
+            color: white; 
+            min-height: 100vh; 
+            overflow-x: hidden; 
+    }
+        header { 
+            width: 95%; 
+            max-width: 1700px; 
+            margin: 20px auto 0; 
+            padding: 15px 30px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            gap: 20px; 
+            background: rgba(255,255,255,.03); 
+            backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255,215,0,.18); 
+            border-radius: 60px; 
+            box-shadow: 0 0 25px rgba(255,166,0,.10); 
+        }
+        .logo { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            text-decoration: none; 
+            color: #fff; 
+        }
+        .logo img { 
+            width: 55px; 
+            height: 55px; 
+            border-radius: 50%; 
+            filter: drop-shadow(0 0 10px #ffb300); 
+        }
+        .logo h1 { 
+            font-size: 30px; 
+            letter-spacing: 3px; 
+        }
+        header ul { 
+            display: flex; 
+            align-items: center; 
+            gap: 5px; 
+            list-style: none; 
+        }
+        header ul li a { 
+            padding: 10px 18px; 
+            border-radius: 40px; 
+            color: #fff; 
+            text-decoration: none; 
+            font-size: 14px; 
+            transition: .3s; 
+        }
+        header ul li a:hover { 
+            color: #ffb300; 
+            background: rgba(255,255,255,.05); 
+            box-shadow: 0 0 15px rgba(255,179,0,.3); 
+        }
+        .nav-search { 
+            flex: 1; 
+            max-width: 400px; 
+            display: flex; 
+            align-items: center; 
+            background: rgba(255, 255, 255, 0.04); 
+            border: 1px solid rgba(138, 43, 226, 0.4); 
+            border-radius: 30px; 
+            padding: 8px 15px; 
+            gap: 10px; 
+        }
+        .nav-search input { 
+            width: 100%; 
+            background: none; 
+            border: none; 
+            outline: none; 
+            color: white; 
+            font-size: 14px; 
+        }
+        .nav-search i { 
+            color: #ffb300; 
+            cursor: pointer; 
+        }
+
+        .icons { 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+        }
+        .icon { 
+            width: 50px; 
+            height: 50px; 
+            border-radius: 50%; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            background: rgba(255,255,255,.03); 
+            border: 1px solid rgba(255,255,255,.10); 
+            color: #ffb300; 
+            text-decoration: none; 
+            position: relative; 
+            transition: 0.3s; 
+        }
+        .icon.profile-active { 
+            color: #8a2be2; 
+            border-color: #8a2be2; 
+            background: rgba(138, 43, 226, 0.1); 
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.3); 
+        }
+        .badge { 
+            position: absolute; 
+            top: -2px; 
+            right: -2px; 
+            width: 20px; 
+            height: 20px; 
+            border-radius: 50%; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            background: #8a2be2; 
+            color: #fff; 
+            font-size: 11px; 
+            box-shadow: 0 0 10px #8a2be2; 
+        }
+        .lang-btn { 
+            padding: 10px 15px; 
+            border-radius: 30px; 
+            background: rgba(255,255,255,.05); 
+            border: 1px solid rgba(255,255,255,.1);
+            color: #ffb300; 
+            cursor: pointer; 
+            font-weight: 600; 
+            font-size: 14px; 
+        }
+        .main-container { 
+            width: 95%; 
+            max-width: 1700px; 
+            margin: 40px auto; 
+            display: grid; 
+            grid-template-columns: 1fr 2fr; 
+            gap: 30px;
+            align-items: start; 
+            }
+        .user-card { 
+            background: rgba(255,255,255,.02); 
+            border: 1px solid rgba(255,215,0,.15); 
+            border-radius: 30px; 
+            padding: 30px; 
+            text-align: center; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: 15px; 
+            box-shadow: 0 0 20px rgba(0,0,0,0.2); 
+        }
+        .avatar-box { 
+            width: 110px; 
+            height: 110px; 
+            border-radius: 50%; 
+            border: 3px solid #8a2be2; 
+            padding: 5px;
+             box-shadow: 0 0 20px rgba(138, 43, 226, 0.5); 
+             position: relative; 
+            }
+        .avatar-box img { 
+            width: 100%; 
+            height: 100%; 
+            border-radius: 50%; 
+            object-fit: cover; 
+        }
+        .user-card h2 { 
+            font-size: 22px; 
+            color: #fff; 
+            margin-top: 10px; 
+        }
+        .user-card p { 
+            color: #aaa; 
+            font-size: 14px; 
+        }
+        .user-stats { 
+            display: flex; 
+            width: 100%; 
+            justify-content: space-around; 
+            margin-top: 20px; 
+            border-top: 1px solid rgba(255,255,255,0.08); 
+            padding-top: 20px; 
+        }
+        .stat-item { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 5px; 
+        }
+        .stat-item span:first-child { 
+            color: #ffb300; 
+            font-size: 20px; 
+            font-weight: 700; 
+            text-shadow: 0 0 8px rgba(255,179,0,0.3); 
+        }
+        .stat-item span:last-child { 
+            color: #888; 
+            font-size: 12px; 
+        }
+        .details-box { 
+            background: rgba(255,255,255,.03); 
+            border: 1px solid rgba(255,215,0,.2); 
+            border-radius: 30px; 
+            padding: 35px; 
+            backdrop-filter: blur(20px); 
+        }
+        .section-title { 
+            font-size: 24px; 
+            color: #ffb300; 
+            text-shadow: 0 0 10px rgba(255,179,0,0.3); 
+            margin-bottom: 25px; 
+            border-bottom: 1px solid rgba(255,215,0,0.15); 
+            padding-bottom: 10px; 
+        }
+        .profile-form { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 20px; 
+        }
+        .input-group { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 8px; 
+        }
+        .input-group label { 
+            font-size: 14px; 
+            color: #ccc; 
+        }
+        .input-group input { 
+            width: 100%; 
+            padding: 12px 18px; 
+            border-radius: 15px; 
+            background: rgba(255,255,255,0.04); 
+            border: 1px solid rgba(255,255,255,0.1); 
+            color: white; 
+            font-size: 15px;
+            outline: none; 
+            transition: 0.3s; 
+        }
+        .input-group input:focus { 
+            border-color: #8a2be2; 
+            box-shadow: 0 0 10px rgba(138,43,226,0.3); 
+        }
+        .save-btn { 
+            grid-column: 1 / -1; 
+            margin-top: 10px; 
+            padding: 15px; 
+            border: none; 
+            border-radius: 18px; 
+            background: linear-gradient(45deg,#6a00ff,#a100ff); 
+            color: white; 
+            font-size: 16px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            transition: 0.3s; 
+            text-align: center; 
+        }
+        .save-btn:hover { 
+            box-shadow: 0 0 20px #8a2be2; 
+            transform: translateY(-1px); 
+        }
+        @media(max-width: 900px) {
+            header { 
+                flex-wrap: wrap; 
+                border-radius: 30px; 
+                padding: 20px; 
+                justify-content: space-between; }
+            header ul { 
+                order: 3; 
+                width: 100%; 
+                justify-content: center; 
+                margin-top: 10px; 
+                border-top: 1px solid rgba(255,255,255,0.05); 
+                padding-top: 10px; 
+            }
+            .nav-search { 
+                order: 2; 
+                max-width: 100%; 
+                flex: 1; 
+            }
+            .icons { 
+                order: 1; 
+            }
+            .main-container { 
+                grid-template-columns: 1fr; 
+                gap: 30px; 
+            }
+        }
+        @media(max-width: 600px) {
+            .logo h1 { 
+                display: none; 
+            }
+            .nav-search { 
+                width: 100%; 
+                order: 3; 
+            }
+            header ul { 
+                order: 4; 
+                gap: 0; 
+            }
+            header ul li a { 
+                padding: 8px 12px; 
+                font-size: 13px; 
+            }
+            .icons { 
+                order: 2; 
+                gap: 8px; 
+            }
+            .icon { 
+                width: 42px; 
+                height: 42px; 
+                font-size: 14px; 
+            }
+            .profile-form { 
+                grid-template-columns: 1fr; 
+                gap: 15px; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">
+            <img src="phototubaaa_2026-06-21_16-40-41.jpg" alt="TUBA">
+            <h1>TUBA</h1>
+        </a>
+        <ul>
+            <li><a href="index.html" class="lang-home">Bosh sahifa</a></li>
+            <li><a href="category.html" class="lang-cats">Kategoriyalar</a></li>
+            <li><a href="#" class="lang-actions">Aksiyalar</a></li>
+        </ul>
+        <div class="nav-search">
+            <input type="text" id="searchInput" placeholder="Qidirish..." class="lang-search-input">
+            <i class="fa-solid fa-magnifying-glass" onclick="executeSearch()"></i>
+        </div>
+        <div class="icons">
+            <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">UZ</button>
+            <a href="favorites.html" class="icon"><i class="fa-solid fa-heart"></i><span class="badge" id="favCount">0</span></a>
+            <a href="cart.html" class="icon"><i class="fa-solid fa-cart-shopping"></i><span class="badge" id="cartCount">0</span></a>
+            <a href="profile.html" class="icon profile-active"><i class="fa-solid fa-user"></i></a>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- VIZUAL FOTO VA STATISTIKA -->
+        <div class="user-card">
+            <div class="avatar-box">
+                <img src="phototubaaa_2026-06-21_16-40-41.jpg" alt="User">
+            </div>
+            <h2 id="cardUserName">Mijoz Xaridor</h2>
+            <p>ID: 489201</p>
+            
+            <div class="user-stats">
+                <div class="stat-item">
+                    <span id="statOrders">12</span>
+                    <span class="lang-stat-orders">Buyurtmalar</span>
+                </div>
+                <div class="stat-item">
+                    <span>45K</span>
+                    <span class="lang-stat-bonus">Tuba Coin</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAHRIRLASh SHAKLI -->
+        <div class="details-box">
+            <h2 class="section-title lang-profile-title">Shaxsiy ma'lumotlar</h2>
+            <div class="profile-form">
+                <div class="input-group">
+                    <label class="lang-lbl-name">Ism va Familiya</label>
+                    <input type="text" id="inputName" value="Mijoz Xaridor">
+                </div>
+                <div class="input-group">
+                    <label class="lang-lbl-phone">Telefon raqam</label>
+                    <input type="text" id="inputPhone" value="+998 90 123 45 67">
+                </div>
+                <div class="input-group">
+                    <label class="lang-lbl-email">Elektron pochta</label>
+                    <input type="email" id="inputEmail" value="tuba_client@gmail.com">
+                </div>
+                <div class="input-group">
+                    <label class="lang-lbl-city">Shahar / Viloyat</label>
+                    <input type="text" id="inputCity" value="Samarkand">
+                </div>
+                <button class="save-btn lang-save-btn" onclick="saveProfileData()">O'zgarishlarni saqlash</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const dictionary = {
+            uz: { home: "Bosh sahifa", cats: "Kategoriyalar", actions: "Aksiyalar", search: "Qidirish...", profileTitle: "Shaxsiy ma'lumotlar", lblName: "Ism va Familiya", lblPhone: "Telefon raqam", lblEmail: "Elektron pochta", lblCity: "Shahar / Viloyat", saveBtn: "O'zgarishlarni saqlash", statOrders: "Buyurtmalar", statBonus: "Tuba Coin", saveAlert: "Ma'lumotlar muvaffaqiyatli saqlandi!" },
+            ru: { home: "Главная", cats: "Категории", actions: "Aкции", search: "Поиск...", profileTitle: "Личные данные", lblName: "Имя и Фамилия", lblPhone: "Номер телефона", lblEmail: "Электронная почта", lblCity: "Город / Регион", saveBtn: "Сохранить изменения", statOrders: "Заказы", statBonus: "Tuba Coin", saveAlert: "Данные успешно сохранены!" }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateUI();
+            loadProfileData();
+        });
+
+        function loadProfileData() {
+            let savedName = localStorage.getItem('tuba_user_name');
+            let savedPhone = localStorage.getItem('tuba_user_phone');
+            let savedEmail = localStorage.getItem('tuba_user_email');
+            let savedCity = localStorage.getItem('tuba_user_city');
+
+            if(savedName) {
+                document.getElementById('inputName').value = savedName;
+                document.getElementById('cardUserName').innerText = savedName;
+            }
+            if(savedPhone) document.getElementById('inputPhone').value = savedPhone;
+            if(savedEmail) document.getElementById('inputEmail').value = savedEmail;
+            if(savedCity) document.getElementById('inputCity').value = savedCity;
+        }
+
+        function saveProfileData() {
+            let name = document.getElementById('inputName').value.trim();
+            let phone = document.getElementById('inputPhone').value.trim();
+            let email = document.getElementById('inputEmail').value.trim();
+            let city = document.getElementById('inputCity').value.trim();
+            let lang = localStorage.getItem('tuba_lang') || 'uz';
+
+            localStorage.setItem('tuba_user_name', name);
+            localStorage.setItem('tuba_user_phone', phone);
+            localStorage.setItem('tuba_user_email', email);
+            localStorage.setItem('tuba_user_city', city);
+
+            document.getElementById('cardUserName').innerText = name;
+            alert(dictionary[lang].saveAlert);
+        }
+
+        function executeSearch() {
+            const query = document.getElementById('searchInput').value.trim();
+            if(query) window.location.href = `category.html?search=${encodeURIComponent(query)}`;
+        }
+
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') executeSearch();
+        });
+
+        function updateCounters() {
+            let cart = JSON.parse(localStorage.getItem('tuba_cart')) || [];
+            let favs = JSON.parse(localStorage.getItem('tuba_favs')) || [];
+            if(document.getElementById('cartCount')) document.getElementById('cartCount').innerText = cart.reduce((sum, item) => sum + item.qty, 0);
+            if(document.getElementById('favCount')) document.getElementById('favCount').innerText = favs.length;
+        }
+
+        function updateUI() {
+            let lang = localStorage.getItem('tuba_lang') || 'uz';
+            document.getElementById('langBtn').innerText = lang.toUpperCase();
+            document.querySelector('.lang-home').innerText = dictionary[lang].home;
+            document.querySelector('.lang-cats').innerText = dictionary[lang].cats;
+            document.querySelector('.lang-actions').innerText = dictionary[lang].actions;
+            document.querySelector('.lang-search-input').placeholder = dictionary[lang].search;
+            
+            document.querySelector('.lang-profile-title').innerText = dictionary[lang].profileTitle;
+            document.querySelector('.lang-lbl-name').innerText = dictionary[lang].lblName;
+            document.querySelector('.lang-lbl-phone').innerText = dictionary[lang].lblPhone;
+            document.querySelector('.lang-lbl-email').innerText = dictionary[lang].lblEmail;
+            document.querySelector('.lang-lbl-city').innerText = dictionary[lang].lblCity;
+            document.querySelector('.lang-save-btn').innerText = dictionary[lang].saveBtn;
+            document.querySelector('.lang-stat-orders').innerText = dictionary[lang].statOrders;
+            document.querySelector('.lang-stat-bonus').innerText = dictionary[lang].statBonus;
+            
+            updateCounters();
+        }
+
+        function toggleLanguage() {
+            localStorage.setItem('tuba_lang', (localStorage.getItem('tuba_lang') || 'uz') === 'uz' ? 'ru' : 'uz');
+            updateUI();
+        }
+    </script>
+</body>
+</html>

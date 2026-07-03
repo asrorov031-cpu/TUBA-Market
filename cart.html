@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUBA Market - Savatcha</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Poppins', sans-serif; 
+        }
+        body { 
+            background: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.65)), url("YOUR_BACKGROUND_IMAGE.png") center/cover no-repeat fixed; 
+            color: white; 
+            min-height: 100vh; 
+            overflow-x: hidden; 
+        }
+        header { 
+            width: 95%; 
+            max-width: 1700px; 
+            margin: 20px auto 0; 
+            padding: 15px 30px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            gap: 20px; 
+            background: rgba(255,255,255,.03); 
+            backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255,215,0,.18); 
+            border-radius: 60px; 
+            box-shadow: 0 0 25px rgba(255,166,0,.10); 
+        }
+        .logo { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            text-decoration: none; 
+            color: #fff; 
+        }
+        .logo img { 
+            width: 55px; 
+            height: 55px; 
+            border-radius: 50%; 
+            filter: drop-shadow(0 0 10px #ffb300); 
+        }
+        .logo h1 { 
+            font-size: 30px; 
+            letter-spacing: 3px; 
+        }
+        header ul { 
+            display: flex; 
+            align-items: center; 
+            gap: 5px; 
+            list-style: none; 
+        }
+        header ul li a { 
+            padding: 10px 18px; 
+            border-radius: 40px; 
+            color: #fff; 
+            text-decoration: none; 
+            font-size: 14px; 
+            transition: .3s; 
+        }
+        header ul li a:hover { 
+            color: #ffb300; 
+            background: rgba(255,255,255,.05); 
+            box-shadow: 0 0 15px rgba(255,179,0,.3); 
+        }
+        .nav-search { 
+            flex: 1; 
+            max-width: 400px; 
+            display: flex; 
+            align-items: center; 
+            background: rgba(255, 255, 255, 0.04); 
+            border: 1px solid rgba(138, 43, 226, 0.4); 
+            border-radius: 30px; 
+            padding: 8px 15px; 
+            gap: 10px; 
+        }
+        .nav-search input { 
+            width: 100%; 
+            background: none; 
+            border: none; 
+            outline: none; 
+            color: white; 
+            font-size: 14px; 
+        }
+        .nav-search i { 
+            color: #ffb300; 
+            cursor: pointer; 
+        }
+        .icons { 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+        }
+        .icon { 
+            width: 50px; 
+            height: 50px; 
+            border-radius: 50%; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            background: rgba(255,255,255,.03); 
+            border: 1px solid rgba(255,255,255,.10); 
+            color: #ffb300; 
+            text-decoration: none; 
+            position: relative; 
+            transition: 0.3s; 
+        }
+        .icon.cart-active { 
+            color: #8a2be2; 
+            border-color: #8a2be2; 
+            background: rgba(138, 43, 226, 0.1); 
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.3); 
+        }
+        .badge { 
+            position: absolute; 
+            top: -2px; 
+            right: -2px; 
+            width: 20px; 
+            height: 20px; 
+            border-radius: 50%; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            background: #8a2be2; 
+            color: #fff; 
+            font-size: 11px; 
+            box-shadow: 0 0 10px #8a2be2; 
+        }
+        .lang-btn { 
+            padding: 10px 15px; 
+            border-radius: 30px; 
+            background: rgba(255,255,255,.05); 
+            border: 1px solid rgba(255,255,255,.1); 
+            color: #ffb300; 
+            cursor: pointer; 
+            font-weight: 600; 
+            font-size: 14px; 
+        }
+        .main-container { 
+            width: 95%; 
+            max-width: 1700px; 
+            margin: 40px auto; 
+            display: grid; 
+            grid-template-columns: 2fr 1fr; 
+            gap: 30px; 
+            align-items: start; 
+        }
+        .section-title { 
+            font-size: 26px; 
+            color: #ffb300; 
+            text-shadow: 0 0 10px rgba(255,179,0,0.3); 
+            margin-bottom: 20px; 
+        }
+        .cart-list { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 20px; 
+        }
+        .cart-item { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            background: rgba(255,255,255,.02); 
+            border: 1px solid rgba(255,215,0,.15); 
+            border-radius: 25px; 
+            padding: 20px; 
+            gap: 20px; 
+            transition: 0.3s; 
+        }
+        .cart-item:hover { 
+            border-color: rgba(138, 43, 226, 0.4); 
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.1); 
+        }
+        .item-img { 
+            width: 90px; 
+            height: 90px; 
+            border-radius: 15px; 
+            overflow: hidden; 
+            background: #000; 
+            flex-shrink: 0; 
+        }
+        .item-img img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+        }
+        .item-details { 
+            flex: 1; 
+        }
+        .item-details h3 { 
+            font-size: 18px; 
+            margin-bottom: 5px; 
+            font-weight: 600; 
+        }
+        .item-details .item-price { 
+            color: #ffb300; 
+            font-weight: 700; 
+            font-size: 16px; 
+        }
+        .qty-controls { 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            background: rgba(255,255,255,0.04); 
+            padding: 5px 12px; 
+            border-radius: 20px; 
+            border: 1px solid rgba(255,255,255,0.1); 
+        }
+        .qty-btn { 
+            background: none; 
+            border: none; 
+            color: #ffb300; 
+            font-size: 16px; 
+            cursor: pointer; 
+            width: 25px; 
+            height: 25px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            transition: 0.2s; 
+        }
+        .qty-btn:hover { 
+            color: white; 
+            transform: scale(1.2); 
+        }
+        .qty-num { 
+            font-weight: 600; 
+            min-width: 20px; 
+            text-align: center; 
+        }
+        .delete-btn { 
+            background: none; 
+            border: none; 
+            color: rgba(255,255,255,0.4); 
+            font-size: 18px; 
+            cursor: pointer; 
+            transition: 0.3s; 
+            padding: 10px; 
+        }
+        .delete-btn:hover { 
+            color: #ff4a4a; 
+            transform: scale(1.1); 
+            filter: drop-shadow(0 0 8px #ff4a4a); 
+        }
+        .checkout-box { 
+            background: rgba(255,255,255,.03); 
+            border: 1px solid rgba(255,215,0,.2); 
+            border-radius: 30px; 
+            padding: 30px; 
+            backdrop-filter: blur(20px); 
+            box-shadow: 0 0 25px rgba(255,166,0,.05); 
+            display: flex; 
+            flex-direction: column; 
+            gap: 20px; 
+            position: sticky; 
+            top: 30px; 
+        }
+        .summary-row { 
+            display: flex; 
+            justify-content: space-between; 
+            font-size: 16px; 
+            color: #ccc; 
+        }
+        .summary-row.total { 
+            border-top: 1px solid rgba(255,255,255,0.1); 
+            padding-top: 15px; 
+            font-size: 22px; 
+            color: white; 
+            font-weight: 700; 
+        }
+        .summary-row.total span:last-child { 
+            color: #ffb300; 
+            text-shadow: 0 0 10px rgba(255,179,0,0.3); 
+        }
+        .checkout-btn { 
+            width: 100%; 
+            padding: 15px; 
+            border: none; 
+            border-radius: 20px; 
+            background: linear-gradient(45deg,#6a00ff,#a100ff); 
+            color: white; 
+            font-size: 16px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            transition: 0.3s; 
+            text-align: center; 
+            text-decoration: none; 
+            box-shadow: 0 5px 15px rgba(138,43,226,0.2); 
+        }
+        .checkout-btn:hover { 
+            box-shadow: 0 0 25px #8a2be2; 
+            transform: translateY(-2px); 
+        }
+        .empty-cart { 
+            text-align: center; 
+            padding: 60px 20px; 
+            grid-column: 1 / -1; 
+        }
+        .empty-cart i { 
+            font-size: 60px; 
+            color: rgba(255,215,0,0.2);
+            margin-bottom: 20px; 
+        }
+        .empty-cart p { 
+            font-size: 18px; 
+            color: #aaa; 
+            margin-bottom: 20px; 
+        }
+        .shop-now-btn { 
+            display: inline-block;
+            padding: 12px 30px; 
+            border-radius: 40px; 
+            border: 1px solid #ffb300; 
+            color: #ffb300; 
+            text-decoration: none; 
+            font-weight: 600; 
+            transition: 0.3s; 
+        }
+        .shop-now-btn:hover { 
+            background: #ffb300; 
+            color: #000; 
+            box-shadow: 0 0 20px rgba(255,179,0,0.4); 
+        }
+        @media(max-width: 900px) {
+            header { 
+                flex-wrap: wrap; 
+                border-radius: 30px; 
+                padding: 20px; 
+                justify-content: space-between; 
+            }
+            header ul { 
+                order: 3; 
+                width: 100%; 
+                justify-content: center; 
+                margin-top: 10px; 
+                border-top: 1px solid rgba(255,255,255,0.05); 
+                padding-top: 10px; 
+            }
+            .nav-search { 
+                order: 2; 
+                max-width: 100%; 
+                flex: 1; 
+            }
+            .icons { 
+                order: 1; 
+            }
+            .main-container { 
+                grid-template-columns: 1fr; gap: 40px; 
+            }
+            .checkout-box { 
+                position: static; 
+            }
+        }
+        @media(max-width: 600px) {
+            .logo h1 { 
+                display: none; 
+            }
+            .nav-search {
+                width: 100%; order: 3; 
+            }
+            header ul { 
+                order: 4; gap: 0; 
+            }
+            header ul li a { 
+                padding: 8px 12px; font-size: 13px; 
+            }
+            .icons { 
+                order: 2; gap: 8px; 
+            }
+            .icon { 
+                width: 42px; 
+                height: 42px; 
+                font-size: 14px; 
+            }
+            .cart-item { 
+                flex-wrap: wrap; 
+                padding: 15px; 
+                gap: 15px; 
+                border-radius: 20px; 
+            }
+            .qty-controls { 
+                order: 3; 
+                width: auto; 
+            }
+            .delete-btn { 
+                order: 4; 
+                margin-left: auto; 
+            }
+            .item-details { 
+                min-width: 140px; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">
+            <img src="phototubaaa_2026-06-21_16-40-41.jpg" alt="TUBA">
+            <h1>TUBA</h1>
+        </a>
+        <ul>
+            <li><a href="index.html" class="lang-home">Bosh sahifa</a></li>
+            <li><a href="category.html" class="lang-cats">Kategoriyalar</a></li>
+            <li><a href="#" class="lang-actions">Aksiyalar</a></li>
+        </ul>
+        <div class="nav-search">
+            <input type="text" id="searchInput" placeholder="Qidirish..." class="lang-search-input">
+            <i class="fa-solid fa-magnifying-glass" onclick="executeSearch()"></i>
+        </div>
+        <div class="icons">
+            <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">UZ</button>
+            <a href="favorites.html" class="icon"><i class="fa-solid fa-heart"></i><span class="badge" id="favCount">0</span></a>
+            <a href="cart.html" class="icon cart-active"><i class="fa-solid fa-cart-shopping"></i><span class="badge" id="cartCount">0</span></a>
+            <a href="profile.html" class="icon"><i class="fa-solid fa-user"></i></a>
+        </div>
+    </header>
+
+    <div class="main-container" id="cartContainer">
+        <div>
+            <h2 class="section-title lang-cart-title">Sizning Savatchangiz</h2>
+            <div class="cart-list" id="cartList">
+                </div>
+        </div>
+
+        <div class="checkout-box" id="checkoutBox">
+            <h3 class="lang-order-summary" style="font-size: 20px; color: #ffb300;">Buyurtma tafsiloti</h3>
+            <div class="summary-row">
+                <span class="lang-total-items">Tovarlar soni:</span>
+                <span id="totalItemsCount">0 ta</span>
+            </div>
+            <div class="summary-row total">
+                <span class="lang-total-price">Jami summa:</span>
+                <span id="totalPriceSum">0 UZS</span>
+            </div>
+            <button class="checkout-btn lang-checkout-btn" onclick="processOrder()">Buyurtmani rasmiylashtirish</button>
+        </div>
+    </div>
+
+    <script>
+        const dictionary = {
+            uz: { home: "Bosh sahifa", cats: "Kategoriyalar", actions: "Aksiyalar", search: "Qidirish...", cartTitle: "Sizning Savatchangiz", orderSummary: "Buyurtma tafsiloti", totalItems: "Tovarlar soni:", totalPrice: "Jami summa:", checkoutBtn: "Buyurtmani rasmiylashtirish", emptyMsg: "Savatchangiz hozircha bo'sh", shopBtn: "Xarid qilish", pCs: "ta" },
+            ru: { home: "Главная", cats: "Категории", actions: "Aкции", search: "Поиск...", cartTitle: "Ваша Корзина", orderSummary: "Детали заказа", totalItems: "Количество товаров:", totalPrice: "Итоговая сумма:", checkoutBtn: "Оформить заказ", emptyMsg: "Ваша корзина пока пуста", shopBtn: "Перейти к покупкам", pCs: "шт" }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateUI();
+            renderCart();
+        });
+
+        function renderCart() {
+            let cart = JSON.parse(localStorage.getItem('tuba_cart')) || [];
+            const cartList = document.getElementById('cartList');
+            const cartContainer = document.getElementById('cartContainer');
+            let lang = localStorage.getItem('tuba_lang') || 'uz';
+
+            if (cart.length === 0) {
+                cartContainer.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <p>${dictionary[lang].emptyMsg}</p>
+                        <a href="index.html" class="shop-now-btn">${dictionary[lang].shopBtn}</a>
+                    </div>
+                `;
+                updateCounters();
+                return;
+            }
+
+            cartList.innerHTML = "";
+            let totalItems = 0;
+            let totalPrice = 0;
+
+            cart.forEach((item, index) => {
+                totalItems += item.qty;
+                totalPrice += (item.price * item.qty);
+                const formattedPrice = new Intl.NumberFormat('uz-UZ').format(item.price * item.qty);
+
+                cartList.innerHTML += `
+                    <div class="cart-item">
+                        <div class="item-img"><img src="${item.img}" alt="${item.name}"></div>
+                        <div class="item-details">
+                            <h3>${item.name}</h3>
+                            <div class="item-price">${formattedPrice} UZS</div>
+                        </div>
+                        <div class="qty-controls">
+                            <button class="qty-btn" onclick="changeQty(${index}, -1)"><i class="fa-solid fa-minus"></i></button>
+                            <span class="qty-num">${item.qty}</span>
+                            <button class="qty-btn" onclick="changeQty(${index}, 1)"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                        <button class="delete-btn" onclick="deleteItem(${index})"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                `;
+            });
+
+            document.getElementById('totalItemsCount').innerText = `${totalItems} ${dictionary[lang].pCs}`;
+            document.getElementById('totalPriceSum').innerText = `${new Intl.NumberFormat('uz-UZ').format(totalPrice)} UZS`;
+            updateCounters();
+        }
+
+        function changeQty(index, amount) {
+            let cart = JSON.parse(localStorage.getItem('tuba_cart')) || [];
+            cart[index].qty += amount;
+            
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            
+            localStorage.setItem('tuba_cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        function deleteItem(index) {
+            let cart = JSON.parse(localStorage.getItem('tuba_cart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('tuba_cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        function processOrder() {
+            let lang = localStorage.getItem('tuba_lang') || 'uz';
+            alert(lang === 'uz' ? "Buyurtmangiz qabul qilindi! Rahmat!" : "Ваш заказ принят! Спасибо!");
+            localStorage.removeItem('tuba_cart');
+            renderCart();
+        }
+
+        function executeSearch() {
+            const query = document.getElementById('searchInput').value.trim();
+            if(query) window.location.href = `category.html?search=${encodeURIComponent(query)}`;
+        }
+
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') executeSearch();
+        });
+
+        function updateCounters() {
+            let cart = JSON.parse(localStorage.getItem('tuba_cart')) || [];
+            let favs = JSON.parse(localStorage.getItem('tuba_favs')) || [];
+            const cCount = document.getElementById('cartCount');
+            const fCount = document.getElementById('favCount');
+            if(cCount) cCount.innerText = cart.reduce((sum, item) => sum + item.qty, 0);
+            if(fCount) fCount.innerText = favs.length;
+        }
+
+        function updateUI() {
+            let lang = localStorage.getItem('tuba_lang') || 'uz';
+            document.getElementById('langBtn').innerText = lang.toUpperCase();
+            document.querySelector('.lang-home').innerText = dictionary[lang].home;
+            document.querySelector('.lang-cats').innerText = dictionary[lang].cats;
+            document.querySelector('.lang-actions').innerText = dictionary[lang].actions;
+            document.querySelector('.lang-search-input').placeholder = dictionary[lang].search;
+            
+            // Savat qismidagi yozuvlar tarjimasi (agar savat bo'sh bo'lmasa)
+            if(document.querySelector('.lang-cart-title')) {
+                document.querySelector('.lang-cart-title').innerText = dictionary[lang].cartTitle;
+                document.querySelector('.lang-order-summary').innerText = dictionary[lang].orderSummary;
+                document.querySelector('.lang-total-items').innerText = dictionary[lang].totalItems;
+                document.querySelector('.lang-total-price').innerText = dictionary[lang].totalPrice;
+                document.querySelector('.lang-checkout-btn').innerText = dictionary[lang].checkoutBtn;
+            }
+            updateCounters();
+        }
+
+        function toggleLanguage() {
+            localStorage.setItem('tuba_lang', (localStorage.getItem('tuba_lang') || 'uz') === 'uz' ? 'ru' : 'uz');
+            updateUI();
+            renderCart();
+        }
+    </script>
+</body>
+</html>
